@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kids Book</title>
+
+<link href="stylesheet.css" rel="stylesheet">
+
+<style>
+    body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 2px, transparent 2px);
+    background-size: 40px 40px;
+    animation: moveBg 20s linear infinite;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-100px,-100px); }
+}
+
+/* Glass effect for cards */
+.cards a {
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow hover effect */
+.cards a::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+    top: -50%;
+    left: -50%;
+    transform: rotate(25deg);
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.cards a:hover::before {
+    opacity: 1;
+    left: 100%;
+}
+
+/* Floating animation for cards */
+.cards a {
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.cards a:nth-child(2) { animation-delay: 0.5s; }
+.cards a:nth-child(3) { animation-delay: 1s; }
+.cards a:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes floatCard {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Header glow */
+.header {
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+}
+
+/* About button glow */
+.history {
+    box-shadow: 0 0 10px rgba(255,204,0,0.3);
+}
+
+.history:hover {
+    box-shadow: 0 0 20px rgba(255,204,0,0.8);
+}
+
+/* Smooth page fade-in */
+body {
+    animation: fadePage 1s ease-in;
+}
+
+@keyframes fadePage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    text-align: center;
+    padding: 20px 0;
+    background: rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-size: 50px;
+    margin: 0;
+
+    background: linear-gradient(90deg,#ff4d4d,#ffcc00,#00ffcc,#3399ff,#cc33ff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideUp 1s ease-out forwards, gradientMove 5s linear infinite;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #ccc;
+    margin-top: 5px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 0.8s forwards;
+}
+
+/* Table of Contents Boxes */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 30px;
+    gap: 15px;
+}
+
+.cards a {
+    display: block;
+    background: rgba(255,255,255,0.05);
+    padding: 20px 25px;
+    border-radius: 12px;
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    width: 200px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.cards a:hover {
+    background: rgba(255,204,0,0.2);
+    transform: scale(1.05);
+}
+/* Content */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #ffcc00;
+    margin-top: 40px;
+}
+
+.story, .poem {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+.history {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: rgba(255,204,0,0.2);
+    color: #ffcc00;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s, background 0.3s;
+    
+}
+
+
+.history:hover {
+    transform: scale(1.05);
+    background: rgba(255,204,0,0.4);
+}
+/* Animations */
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>My Kids Book</h1>
+    <div class="subtitle">Created by Evan Jed L. Solana</div>
+</div>
+
+<div class="toc">
+    <!-- Story Boxes -->
+    <div class="cards">
+    <a href="story 1.html">Story 1: Masaya Ako!</a>
+    <a href="story 2.html">Story 2: Maliliit na Gagamba</a>
+    <a href="story 3.html">Story 3: Ang Mabait na Kalabaw</a>
+    <a href="story 4.html">Story 4: Alamat ng Ampalaya</a>
+    <a href="story 5.html">Story 5: Si Pagong at si Kuneho</a>
+
+    <!-- Poem Boxes -->
+    <a href="Poem 1.html">Poem 1: Sa Kabataang Pilipino</a>
+    <a href="poem 2.html">Poem 2: Ang Daga</a>
+    <a href="poem 3.html">Poem 3: Ang Kaibigang Tunay</a>
+    <a href="poem 4.html">Poem 4: Himno al Trabajo</a>
+    <a href="poem 5.html">Poem 5: Pag-asa</a>
+</div>
+<a class="history" href="About me.html">About me</a>
+
+</body>
+</html>

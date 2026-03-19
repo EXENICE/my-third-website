@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Poem 5: Pag-asa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+    h1 {
+    animation: glowText 3s ease-in-out infinite alternate, floatTitle 3s ease-in-out infinite;
+}
+
+@keyframes glowText {
+    from { filter: drop-shadow(0 0 5px #fff); }
+    to { filter: drop-shadow(0 0 20px #ffcc00); }
+}
+
+@keyframes floatTitle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Image animation */
+img {
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+img:hover {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Glass story box */
+p {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Fade-in animation */
+body {
+    animation: fadeInPage 1s ease-in;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Back button glow */
+.back {
+    box-shadow: 0 0 10px rgba(255,204,0,0.3);
+}
+
+.back:hover {
+    box-shadow: 0 0 20px rgba(255,204,0,0.8);
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 50px;
+    background: linear-gradient(90deg,#ff4d4d,#ffcc00,#00ffcc,#3399ff,#cc33ff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: rgba(255,204,0,0.2);
+    color: #ffcc00;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.back:hover {
+    transform: scale(1.05);
+    background: rgba(255,204,0,0.4);
+}
+</style>
+</head>
+<body>
+
+<h1> Pag-asa</h1>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTELSsfxdRhrTHzGtFDdVrVxOUlD0pBOvfKQ&s" style="width:300px; border-radius:15px; margin:20px 0;">
+<p>Sa dilim ay may liwanag, Sa lungkot ay may saya, Huwag mawalan ng pag-asa, Bukas ay may bagong simula.</p>
+<p>Author: Daisy H. Avellana</p>
+<a class="back" href="index.html">⬅ Back to Main</a>
+
+</body>
+</html>

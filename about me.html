@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Me</title>
+<link href="stylesheet.css" rel="stylesheet">
+<style>
+    body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 2px, transparent 2px);
+    background-size: 45px 45px;
+    animation: moveBg 25s linear infinite;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-100px,-100px); }
+}
+
+/* Title glow + floating */
+h1 {
+    animation: glowTitle 3s ease-in-out infinite alternate, floatTitle 4s ease-in-out infinite;
+}
+
+@keyframes glowTitle {
+    from { filter: drop-shadow(0 0 5px #fff); }
+    to { filter: drop-shadow(0 0 20px #ffcc00); }
+}
+
+@keyframes floatTitle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Glass effect for text */
+p {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s;
+}
+
+/* Paragraph hover effect */
+p:hover {
+    transform: scale(1.02);
+}
+
+/* Fade-in page */
+body {
+    animation: fadeInPage 1s ease-in;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Back button glow upgrade */
+.back {
+    box-shadow: 0 0 10px rgba(255,204,0,0.3);
+}
+
+.back:hover {
+    box-shadow: 0 0 25px rgba(255,204,0,0.9);
+}
+
+/* Optional: subtle typing effect feel */
+p {
+    animation: fadeText 1.5s ease forwards;
+}
+
+@keyframes fadeText {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 50px;
+    background: linear-gradient(90deg,#ff4d4d,#ffcc00,#00ffcc,#3399ff,#cc33ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: rgba(255,204,0,0.2);
+    color: #ffcc00;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.back:hover {
+    transform: scale(1.05);
+    background: rgba(255,204,0,0.4);
+    box-shadow: 0 5px 15px rgba(255,204,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<h1>About the Programmer</h1>
+
+<p>
+Hello! I am <strong>Evan Jed L. Solana</strong>, a 16-year-old student studying at <strong>Lourdes College, Cagayan de Oro City</strong>. I am currently in <strong>Grade 11</strong> pursuing the strand <strong>ICT</strong>. 
+</p>
+
+<p>
+I created this website to make books accessible online for children and students everywhere. My goal is to share stories and poems in a fun, interactive, and visually appealing way. This project combines my passion for technology, web design, and education.
+</p>
+
+<p>
+I hope you enjoy exploring the stories and poems here!
+</p>
+
+<a class="back" href="index.html">⬅ Back to Main</a>
+
+</body>
+</html>
